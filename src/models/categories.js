@@ -17,3 +17,49 @@ export const getAllCategories = async () => {
 
   return result.rows;
 };
+
+export const getCategoryDetails = async (id) => {
+  const result = await pool.query(
+    `SELECT category_id, name
+     FROM category
+     WHERE category_id = $1`,
+    [id]
+  );
+
+  return result.rows[0];
+};
+
+export const getProjectsByCategory = async (id) => {
+  const result = await pool.query(
+    `SELECT
+       p.project_id,
+       p.title,
+       p.description,
+       p.location,
+       p.project_date
+     FROM project p
+     JOIN project_category pc
+       ON p.project_id = pc.project_id
+     WHERE pc.category_id = $1
+     ORDER BY p.project_date ASC`,
+    [id]
+  );
+
+  return result.rows;
+};
+
+export const getCategoriesByProject = async (projectId) => {
+  const result = await pool.query(
+    `SELECT
+       c.category_id,
+       c.name
+     FROM category c
+     JOIN project_category pc
+       ON c.category_id = pc.category_id
+     WHERE pc.project_id = $1
+     ORDER BY c.name ASC`,
+    [projectId]
+  );
+
+  return result.rows;
+};

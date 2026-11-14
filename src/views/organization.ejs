@@ -1,0 +1,33 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <h1><%= organization.name %></h1>
+
+  <p><%= organization.description %></p>
+  <p><strong>Contact:</strong> <%= organization.contact_email %></p>
+
+  <h2>Service Projects</h2>
+
+  <section class="card-grid">
+    <% if (projects.length > 0) { %>
+      <% projects.forEach((project) => { %>
+        <article class="card">
+          <h3>
+            <a href="/project/<%= project.project_id %>">
+              <%= project.title %>
+            </a>
+          </h3>
+          <p><%= project.description %></p>
+          <p><strong>Location:</strong> <%= project.location %></p>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p>No projects available for this organization.</p>
+    <% } %>
+  </section>
+
+  <p><a href="/organizations">Back to Organizations</a></p>
+</main>
+
+<%- include("partials/footer") %>

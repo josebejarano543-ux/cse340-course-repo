@@ -1,3 +1,4 @@
+
 <%- include("partials/header", { title: title }) %>
 
 <main>
@@ -5,9 +6,13 @@
   <p>Explore our service categories.</p>
 
   <section class="card-grid">
-    <% categories.forEach(category => { %>
+    <% categories.forEach((category) => { %>
       <article class="card">
-        <h2><%= category.name %></h2>
+        <h2>
+          <a href="/category/<%= category.category_id %>">
+            <%= category.name %>
+          </a>
+        </h2>
       </article>
     <% }) %>
   </section>

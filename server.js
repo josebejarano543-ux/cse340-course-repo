@@ -1,10 +1,9 @@
+
 import "dotenv/config";
-import { getAllOrganizations } from "./src/models/organizations.js";
-import { getAllProjects } from "./src/models/projects.js";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getAllCategories } from "./src/models/categories.js";
+import router from "./src/routes.js";
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -19,57 +18,24 @@ app.set("views", path.join(dirname, "src", "views"));
 // Serve static files
 app.use(express.static(path.join(dirname, "public")));
 
-// Home page
-app.get("/", (req, res) => {
-  res.render("home", { title: "Home" });
+// Application routes
+app.use("/", router);
+
+
+ // Handle pages that do not exist
+app.use((req, res) => {
+  res.status(404).render("errors/404", {
+    title: "Page Not Found",
+  });
 });
 
-// Organizations page
+// Handle server errors
+app.use((err, req, res, next) => {
+  console.error(err);
 
-app.get("/organizations", async (req, res) => {
-  try {
-    const organizations = await getAllOrganizations();
-
-    res.render("organizations", {
-      title: "Organizations",
-      organizations: organizations,
-    });
-  } catch (error) {
-    console.error("Error loading organizations:", error);
-    res.status(500).send("Error loading organizations");
-  }
-});
-
-
-// Service projects page
-
-app.get("/projects", async (req, res) => {
-  try {
-    const projects = await getAllProjects();
-
-    res.render("projects", {
-      title: "Service Projects",
-      projects: projects,
-    });
-  } catch (error) {
-    console.error("Error loading projects:", error);
-    res.status(500).send("Error loading projects");
-  }
-});
-
-
-// Categories page
-app.get("/categories", async (req, res) => {
-  try {
-    const categories = await getAllCategories();
-    res.render("categories", {
-      title: "Categories",
-      categories
-    });
-  } catch (error) {
-    console.error(error);
-    res.status(500).send("Error loading categories");
-  }
+  res.status(500).render("errors/500", {
+    title: "Internal Server Error",
+  });
 });
 
 // Start the server

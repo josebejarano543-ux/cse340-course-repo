@@ -1,0 +1,32 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <h1><%= category.name %></h1>
+  <p>Explore service projects in this category.</p>
+
+  <h2>Service Projects</h2>
+
+  <section class="card-grid">
+    <% if (projects.length > 0) { %>
+      <% projects.forEach((project) => { %>
+        <article class="card">
+          <h3>
+            <a href="/project/<%= project.project_id %>">
+              <%= project.title %>
+            </a>
+          </h3>
+
+          <p><%= project.description %></p>
+          <p><strong>Location:</strong> <%= project.location %></p>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p>No projects available in this category.</p>
+    <% } %>
+  </section>
+
+  <p><a href="/categories">Back to Categories</a></p>
+</main>
+
+<%- include("partials/footer") %>
