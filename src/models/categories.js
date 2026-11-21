@@ -63,3 +63,28 @@ export const getCategoriesByProject = async (projectId) => {
 
   return result.rows;
 };
+
+// Create a new category
+export const createCategory = async (name) => {
+  const result = await pool.query(
+    `INSERT INTO category (name)
+     VALUES ($1)
+     RETURNING category_id`,
+    [name]
+  );
+
+  return result.rows[0];
+};
+
+// Update an existing category
+export const updateCategory = async (id, name) => {
+  const result = await pool.query(
+    `UPDATE category
+     SET name = $1
+     WHERE category_id = $2
+     RETURNING category_id`,
+    [name, id]
+  );
+
+  return result.rows[0];
+};

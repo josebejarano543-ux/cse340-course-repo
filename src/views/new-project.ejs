@@ -1,0 +1,87 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <h1>Create New Project</h1>
+  <p>Enter the information for the new service project.</p>
+
+  <% if (errors.length > 0) { %>
+    <div class="form-errors" role="alert">
+      <h2>Please correct these errors:</h2>
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/new-project" method="POST">
+    <div>
+      <label for="organization_id">Organization</label>
+      <select id="organization_id" name="organization_id" required>
+        <option value="">Select an organization</option>
+        <% organizations.forEach((organization) => { %>
+          <option
+            value="<%= organization.organization_id %>"
+            <%= String(project.organization_id || '') === String(organization.organization_id) ? 'selected' : '' %>
+          >
+            <%= organization.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div>
+      <label for="title">Project Title</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="<%= project.title || '' %>"
+        required
+        maxlength="150"
+      />
+    </div>
+
+    <div>
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        required
+      ><%= project.description || '' %></textarea>
+    </div>
+
+    <div>
+      <label for="location">Location</label>
+      <input
+        type="text"
+        id="location"
+        name="location"
+        value="<%= project.location || '' %>"
+        required
+        maxlength="150"
+      />
+    </div>
+
+    <div>
+      <label for="project_date">Project Date</label>
+      <input
+        type="date"
+        id="project_date"
+        name="project_date"
+        value="<%= project.project_date || '' %>"
+        required
+      />
+    </div>
+
+    <button type="submit">Create Project</button>
+  </form>
+
+  <p>
+    <a href="/projects">Back to Projects</a>
+  </p>
+</main>
+
+<%- include("partials/footer") %>

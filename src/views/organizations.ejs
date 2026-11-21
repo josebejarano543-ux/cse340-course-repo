@@ -3,6 +3,11 @@
 
 <main>
   <h1>Community Organizations</h1>
+
+<p>
+  <a href="/new-organization">+ Create New Organization</a>
+</p>
+
   <p>Discover organizations making a difference.</p>
 
   <section class="card-grid">
@@ -21,6 +26,13 @@
 <h2>
   <a href="/organization/<%= organization.organization_id %>">
     <%= organization.name %>
+
+<p>
+  <a href="/edit-organization/<%= organization.organization_id %>">
+    Edit Organization
+  </a>
+</p>
+
   </a>
 </h2>
 

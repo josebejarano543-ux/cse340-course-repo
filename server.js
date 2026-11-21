@@ -18,6 +18,9 @@ app.set("views", path.join(dirname, "src", "views"));
 // Serve static files
 app.use(express.static(path.join(dirname, "public")));
 
+// Read data submitted from HTML forms
+app.use(express.urlencoded({ extended: true }));
+
 // Application routes
 app.use("/", router);
 
