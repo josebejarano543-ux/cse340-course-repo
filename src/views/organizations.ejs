@@ -13,14 +13,11 @@
   <section class="card-grid">
     <% organizations.forEach((organization, index) => { %>
       <article class="card">
-        <img
-          src="/images/<%= [
-            'food-bank.jpg',
-            'environment.jpg',
-            'education.jpg'
-          ][index % 3] %>"
-          alt="<%= organization.name %>"
-        >
+
+<img
+  src="/images/<%= organization.logo_filename || 'food-bank.jpg' %>"
+  alt="<%= organization.name %>"
+>
 
         
 <h2>

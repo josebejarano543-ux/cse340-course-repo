@@ -1,0 +1,40 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <h1>Manage Project Categories</h1>
+
+  <p>
+    Select the categories for:
+    <strong><%= project.title %></strong>
+  </p>
+
+  <form
+    action="/project/<%= project.project_id %>/categories"
+    method="POST"
+  >
+    <% allCategories.forEach((category) => { %>
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            name="categoryIds"
+            value="<%= category.category_id %>"
+            <%= selectedCategoryIds.includes(category.category_id) ? "checked" : "" %>
+          />
+          <%= category.name %>
+        </label>
+      </div>
+    <% }) %>
+
+    <button type="submit">Save Categories</button>
+  </form>
+
+  <p>
+    <a href="/project/<%= project.project_id %>">
+      Back to Project Details
+    </a>
+  </p>
+</main>
+
+<%- include("partials/footer") %>

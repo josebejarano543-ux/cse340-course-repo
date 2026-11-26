@@ -8,7 +8,13 @@ import {
 } from "../models/projects.js";
 
 
-import { getCategoriesByProject } from "../models/categories.js";
+
+import {
+  getCategoriesByProject,
+  getAllCategories,
+  updateProjectCategories,
+} from "../models/categories.js";
+
 
 import { getAllOrganizations } from "../models/organizations.js";
 import { body, validationResult } from "express-validator";
@@ -211,6 +217,92 @@ export const saveEditedProject = async (req, res, next) => {
     );
 
     res.redirect("/projects");
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const showProjectCategoriesPage = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!/^[1-9]\d*$/.test(id)) {
+      return res.status(404).render("errors/404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const project = await getProjectDetails(id);
+
+    if (!project) {
+      return res.status(404).render("errors/404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const allCategories = await getAllCategories();
+    const selectedCategories = await getCategoriesByProject(id);
+
+    const selectedCategoryIds = selectedCategories.map(
+      (category) => Number(category.category_id)
+    );
+
+    res.render("edit-project-categories", {
+      title: "Manage Project Categories",
+      project,
+      allCategories,
+      selectedCategoryIds,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const saveProjectCategories = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!/^[1-9]\d*$/.test(id)) {
+      return res.status(404).render("errors/404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const project = await getProjectDetails(id);
+
+    if (!project) {
+      return res.status(404).render("errors/404", {
+        title: "Page Not Found",
+      });
+    }
+
+    const submitted = req.body.categoryIds;
+    const categoryIds = submitted === undefined
+      ? []
+      : Array.isArray(submitted)
+        ? submitted
+        : [submitted];
+
+    const allCategories = await getAllCategories();
+    const validIds = new Set(
+      allCategories.map((category) => Number(category.category_id))
+    );
+
+    const parsedIds = categoryIds.map(Number);
+
+    if (
+      parsedIds.some(
+        (categoryId) =>
+          !Number.isInteger(categoryId) ||
+          !validIds.has(categoryId)
+      )
+    ) {
+      return res.status(400).send("Invalid category selection.");
+    }
+
+    await updateProjectCategories(id, [...new Set(parsedIds)]);
+
+    res.redirect(`/project/${id}`);
   } catch (error) {
     next(error);
   }

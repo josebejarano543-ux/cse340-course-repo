@@ -72,10 +72,6 @@ export const organizationValidation = [
     .isEmail()
     .withMessage("Please enter a valid email address."),
 
-  body("logo_filename")
-    .trim()
-    .notEmpty()
-    .withMessage("Logo filename is required."),
 ];
 
 export const showNewOrganizationPage = (req, res) => {
@@ -99,12 +95,14 @@ export const createNewOrganization = async (req, res, next) => {
       });
     }
 
-    await createOrganization(
-      organization.name,
-      organization.description,
-      organization.contact_email,
-      organization.logo_filename
-    );
+
+await createOrganization(
+  organization.name,
+  organization.description,
+  organization.contact_email,
+  "food-bank.jpg"
+);
+
 
     res.redirect("/organizations");
   } catch (error) {

@@ -28,6 +28,7 @@ import {
 
 
 
+
 import {
   showProjectsPage,
   showProjectDetailsPage,
@@ -36,7 +37,10 @@ import {
   projectValidation,
   showEditProjectPage,
   saveEditedProject,
+  showProjectCategoriesPage,
+  saveProjectCategories,
 } from "./controllers/projects.js";
+
 
 
 
@@ -57,6 +61,9 @@ router.post("/new-project", projectValidation, createNewProject);
 
 router.get("/edit-project/:id", showEditProjectPage);
 router.post("/edit-project/:id", projectValidation, saveEditedProject);
+
+router.get("/project/:id/categories", showProjectCategoriesPage);
+router.post("/project/:id/categories", saveProjectCategories);
 
 router.get("/project/:id", showProjectDetailsPage);
 router.get("/categories", showCategoriesPage);

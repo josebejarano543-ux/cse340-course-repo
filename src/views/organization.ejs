@@ -4,6 +4,13 @@
 <main>
   <h1><%= organization.name %></h1>
 
+<img
+  src="/images/<%= organization.logo_filename || 'food-bank.jpg' %>"
+  alt="<%= organization.name %>"
+  style="width: 100%; max-width: 400px; height: 250px; object-fit: cover; border-radius: 10px;"
+>
+
+
   <p><%= organization.description %></p>
   <p><strong>Contact:</strong> <%= organization.contact_email %></p>
 
