@@ -43,6 +43,19 @@ import {
 
 
 
+import {
+  showRegister,
+  registerUser,
+  showLogin,
+  loginUser,
+  logoutUser,
+} from "./controllers/auth.js";
+
+import {
+  requireLogin,
+  requireRole,
+} from "./middleware/auth.js";
+import { showUsersPage } from "./controllers/users.js";
 
 const router = Router();
 
@@ -73,4 +86,35 @@ router.get("/edit-category/:id", showEditCategoryPage);
 router.post("/edit-category/:id", categoryValidation, saveEditedCategory);
 router.get("/category/:id", showCategoryDetailsPage);
 
+// W05 - Authentication routes
+
+// Registration
+router.get("/register", showRegister);
+router.post("/register", registerUser);
+
+// Login
+router.get("/login", showLogin);
+router.post("/login", loginUser);
+
+// Logout
+router.post("/logout", logoutUser);
+
+// W05 - Protected dashboard
+router.get("/dashboard", requireLogin, (req, res) => {
+  const message = req.session.message || null;
+  delete req.session.message;
+
+  res.render("dashboard", {
+    title: "Dashboard",
+    user: req.session.user,
+    message,
+  });
+});
+// Admin-only users page
+router.get(
+  "/users",
+  requireLogin,
+  requireRole("admin"),
+  showUsersPage
+);
 export default router;

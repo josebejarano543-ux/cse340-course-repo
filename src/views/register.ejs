@@ -1,0 +1,57 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <section class="auth-container">
+    <h1>Create an Account</h1>
+    <p>Join Service Network and connect with your community.</p>
+
+    <% if (error) { %>
+      <p class="error-message" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/register" method="POST">
+      <div>
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        >
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already have an account?
+      <a href="/login">Login here</a>
+    </p>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

@@ -148,3 +148,124 @@ h1 {
     padding: 20px;
   }
 }
+
+/* =========================================
+   W05 - My Account Navigation
+   ========================================= */
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.account-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.account-dropdown {
+  position: relative;
+}
+
+.account-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  background-color: #ffffff;
+  color: #193454;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s ease;
+}
+
+.account-button::-webkit-details-marker {
+  display: none;
+}
+
+.account-button:hover {
+  background-color: #eaf1f8;
+}
+
+.account-button:focus-visible {
+  outline: 3px solid #7db7ff;
+  outline-offset: 3px;
+}
+
+.account-arrow {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.account-dropdown[open] .account-arrow {
+  transform: rotate(180deg);
+}
+
+.account-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  width: 210px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.account-options a,
+.account-options .logout-option {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  color: #193454;
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.account-options a:hover,
+.account-options .logout-option:hover {
+  background-color: #eef3f8;
+}
+
+.account-greeting {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.account-options form {
+  margin: 0;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .header-container {
+    justify-content: center;
+  }
+
+  .account-menu {
+    margin-left: 0;
+  }
+
+  .account-button {
+    padding: 10px 15px;
+  }
+}

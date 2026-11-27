@@ -1,0 +1,35 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <section class="users-page">
+    <h1>Registered Users</h1>
+    <p>View all registered Service Network users.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% users.forEach((user) => { %>
+          <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.role %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <p>
+      <a href="/dashboard">Back to Dashboard</a>
+    </p>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,40 @@
+
+<%- include("partials/header", { title: title }) %>
+
+<main>
+  <section class="dashboard">
+    <h1>Dashboard</h1>
+
+    <h2>Welcome, <%= user.name %>!</h2>
+
+    <p>You are successfully logged in to Service Network.</p>
+
+    <p>
+      <strong>Email:</strong>
+      <%= user.email %>
+    </p>
+
+    <p>
+      <strong>Role:</strong>
+      <%= user.role %>
+    </p>
+
+    <% if (message) { %>
+      <p class="error-message" role="alert">
+        <%= message %>
+      </p>
+    <% } %>
+
+    <% if (user.role === "admin") { %>
+      <p>
+        <a href="/users">View Registered Users</a>
+      </p>
+    <% } %>
+
+    <form action="/logout" method="POST">
+      <button type="submit">Logout</button>
+    </form>
+  </section>
+</main>
+
+<%- include("partials/footer") %>

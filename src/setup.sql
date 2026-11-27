@@ -77,3 +77,16 @@ VALUES
 (1, 1), (2, 1), (3, 1), (4, 1), (5, 1),
 (6, 2), (7, 2), (8, 2), (9, 2), (10, 2),
 (11, 3), (12, 3), (13, 3), (14, 3), (15, 3);
+
+-- W05 Authentication and Authorization
+-- Registered users
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user',
+    CONSTRAINT valid_user_role
+        CHECK (role IN ('user', 'admin'))
+);
