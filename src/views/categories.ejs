@@ -4,25 +4,31 @@
 <main>
   <h1>Project Categories</h1>
   <p>Explore our service categories.</p>
-  <p>
-  <a href="/new-category">+ Create New Category</a>
-</p>
+
+  <% if (user && user.role === "admin") { %>
+    <p>
+      <a href="/new-category">+ Create New Category</a>
+    </p>
+  <% } %>
 
   <section class="card-grid">
     <% categories.forEach((category) => { %>
       <article class="card">
+
         <h2>
           <a href="/category/<%= category.category_id %>">
             <%= category.name %>
-
-<p>
-  <a href="/edit-category/<%= category.category_id %>">
-    Edit Category
-  </a>
-</p>
-
           </a>
         </h2>
+
+        <% if (user && user.role === "admin") { %>
+          <p>
+            <a href="/edit-category/<%= category.category_id %>">
+              Edit Category
+            </a>
+          </p>
+        <% } %>
+
       </article>
     <% }) %>
   </section>

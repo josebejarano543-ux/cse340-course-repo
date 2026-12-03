@@ -4,36 +4,39 @@
 <main>
   <h1>Community Organizations</h1>
 
-<p>
-  <a href="/new-organization">+ Create New Organization</a>
-</p>
+  <% if (user && user.role === "admin") { %>
+    <p>
+      <a href="/new-organization">+ Create New Organization</a>
+    </p>
+  <% } %>
 
   <p>Discover organizations making a difference.</p>
 
   <section class="card-grid">
-    <% organizations.forEach((organization, index) => { %>
+    <% organizations.forEach((organization) => { %>
       <article class="card">
 
-<img
-  src="/images/<%= organization.logo_filename || 'food-bank.jpg' %>"
-  alt="<%= organization.name %>"
->
+        <img
+          src="/images/<%= organization.logo_filename || 'food-bank.jpg' %>"
+          alt="<%= organization.name %>"
+        >
 
-        
-<h2>
-  <a href="/organization/<%= organization.organization_id %>">
-    <%= organization.name %>
+        <h2>
+          <a href="/organization/<%= organization.organization_id %>">
+            <%= organization.name %>
+          </a>
+        </h2>
 
-<p>
-  <a href="/edit-organization/<%= organization.organization_id %>">
-    Edit Organization
-  </a>
-</p>
-
-  </a>
-</h2>
+        <% if (user && user.role === "admin") { %>
+          <p>
+            <a href="/edit-organization/<%= organization.organization_id %>">
+              Edit Organization
+            </a>
+          </p>
+        <% } %>
 
         <p><%= organization.description %></p>
+
       </article>
     <% }) %>
   </section>

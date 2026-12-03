@@ -66,11 +66,14 @@ app.use(
   })
 );
 
-// Make the logged-in user available to EJS
+
+ // Make the logged-in user available to EJS
 app.use((req, res, next) => {
   res.locals.currentUser = req.session?.user || null;
+  res.locals.user = req.session?.user || null;
   next();
 });
+
 
 // Application routes
 app.use("/", router);

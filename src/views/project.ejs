@@ -33,11 +33,15 @@
   <% }) %>
 </div>
 
-<p>
-  <a href="/project/<%= project.project_id %>/categories">
-    Manage Project Categories
-  </a>
-</p>
+
+<% if (user && user.role === "admin") { %>
+  <p>
+    <a href="/project/<%= project.project_id %>/categories">
+      Manage Project Categories
+    </a>
+  </p>
+<% } %>
+
 
   <p><a href="/projects">Back to Projects</a></p>
 </main>

@@ -4,9 +4,11 @@
 <main>
   <h1>Upcoming Service Projects</h1>
 
-<p>
-  <a href="/new-project">+ Create New Project</a>
-</p>
+  <% if (user && user.role === "admin") { %>
+    <p>
+      <a href="/new-project">+ Create New Project</a>
+    </p>
+  <% } %>
 
   <p>Explore upcoming opportunities to make a difference.</p>
 
@@ -18,15 +20,16 @@
           <h2>
             <a href="/project/<%= project.project_id %>">
               <%= project.title %>
-
-<p>
-  <a href="/edit-project/<%= project.project_id %>">
-    Edit Project
-  </a>
-</p>
-
             </a>
           </h2>
+
+          <% if (user && user.role === "admin") { %>
+            <p>
+              <a href="/edit-project/<%= project.project_id %>">
+                Edit Project
+              </a>
+            </p>
+          <% } %>
 
           <p><%= project.description %></p>
 

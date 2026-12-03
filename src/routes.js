@@ -62,29 +62,107 @@ const router = Router();
 router.get("/", showHomePage);
 router.get("/organizations", showOrganizationsPage);
 
-router.get("/new-organization", showNewOrganizationPage);
-router.post("/new-organization", organizationValidation, createNewOrganization);
-router.get("/edit-organization/:id", showEditOrganizationPage);
-router.post("/edit-organization/:id", organizationValidation, saveEditedOrganization);
+
+router.get(
+  "/new-organization",
+  requireRole("admin"),
+  showNewOrganizationPage
+);
+
+router.post(
+  "/new-organization",
+  requireRole("admin"),
+  organizationValidation,
+  createNewOrganization
+);
+
+router.get(
+  "/edit-organization/:id",
+  requireRole("admin"),
+  showEditOrganizationPage
+);
+
+router.post(
+  "/edit-organization/:id",
+  requireRole("admin"),
+  organizationValidation,
+  saveEditedOrganization
+);
+
 router.get("/organization/:id", showOrganizationDetailsPage);
 router.get("/projects", showProjectsPage);
 
-router.get("/new-project", showNewProjectPage);
-router.post("/new-project", projectValidation, createNewProject);
+router.get(
+  "/new-project",
+  requireRole("admin"),
+  showNewProjectPage
+);
+router.post(
+  "/new-project",
+  requireRole("admin"),
+  projectValidation,
+  createNewProject
+);
 
-router.get("/edit-project/:id", showEditProjectPage);
-router.post("/edit-project/:id", projectValidation, saveEditedProject);
 
-router.get("/project/:id/categories", showProjectCategoriesPage);
-router.post("/project/:id/categories", saveProjectCategories);
+router.get(
+  "/edit-project/:id",
+  requireRole("admin"),
+  showEditProjectPage
+);
+
+router.post(
+  "/edit-project/:id",
+  requireRole("admin"),
+  projectValidation,
+  saveEditedProject
+);
+
+
+
+router.get(
+  "/project/:id/categories",
+  requireRole("admin"),
+  showProjectCategoriesPage
+);
+
+router.post(
+  "/project/:id/categories",
+  requireRole("admin"),
+  saveProjectCategories
+);
+
 
 router.get("/project/:id", showProjectDetailsPage);
 router.get("/categories", showCategoriesPage);
-router.get("/new-category", showNewCategoryPage);
-router.post("/new-category", categoryValidation, createNewCategory);
-router.get("/edit-category/:id", showEditCategoryPage);
-router.post("/edit-category/:id", categoryValidation, saveEditedCategory);
-router.get("/category/:id", showCategoryDetailsPage);
+
+router.get(
+  "/new-category",
+  requireRole("admin"),
+  showNewCategoryPage
+);
+
+router.post(
+  "/new-category",
+  requireRole("admin"),
+  categoryValidation,
+  createNewCategory
+);
+
+router.get(
+  "/edit-category/:id",
+  requireRole("admin"),
+  showEditCategoryPage
+);
+
+router.post(
+  "/edit-category/:id",
+  requireRole("admin"),
+  categoryValidation,
+  saveEditedCategory
+);
+
+router.get("/category/:id", requireRole("admin"), showCategoryDetailsPage);
 
 // W05 - Authentication routes
 
